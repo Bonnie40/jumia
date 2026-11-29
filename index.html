@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jumia Dropship · M-Pesa Checkout</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+  <div class="container">
+    <div class="top-links">
+      <a href="#"><i class="fas fa-phone-alt"></i> <span>+254 700 000 000</span></a>
+      <a href="#"><i class="fas fa-truck"></i> <span>Track order</span></a>
+    </div>
+    <div class="top-links">
+      <a href="#"><i class="fas fa-user"></i> <span>Sign in</span></a>
+      <a href="#"><i class="fas fa-heart"></i> <span>Wishlist</span></a>
+    </div>
+  </div>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+  <div class="container header-grid">
+    <a href="#" class="logo-area"><i class="fas fa-bolt"></i><span>JumiaDropship</span></a>
+    <div class="search-wrapper">
+      <input type="text" id="searchInput" placeholder="Search products...">
+      <button onclick="applyFilters()"><i class="fas fa-search"></i> <span>Search</span></button>
+    </div>
+    <div class="header-actions">
+      <a class="action-item cart-badge" onclick="toggleCart()">
+        <i class="fas fa-shopping-cart"></i> <span>Cart</span>
+        <span class="count" id="cartCount">0</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- CATEGORY NAV -->
+<div class="category-nav">
+  <div class="container">
+    <div class="category-list" id="categoryList">
+      <a class="active" data-cat="all" onclick="setCategory('all', this)"><i class="fas fa-th-large"></i> All</a>
+      <a data-cat="Fashion" onclick="setCategory('Fashion', this)"><i class="fas fa-tshirt"></i> Fashion</a>
+      <a data-cat="Phones" onclick="setCategory('Phones', this)"><i class="fas fa-mobile-alt"></i> Phones</a>
+      <a data-cat="Electronics" onclick="setCategory('Electronics', this)"><i class="fas fa-laptop"></i> Electronics</a>
+      <a data-cat="Home" onclick="setCategory('Home', this)"><i class="fas fa-home"></i> Home</a>
+      <a data-cat="Appliances" onclick="setCategory('Appliances', this)"><i class="fas fa-blender"></i> Appliances</a>
+      <a data-cat="Sports" onclick="setCategory('Sports', this)"><i class="fas fa-dumbbell"></i> Sports</a>
+      <a data-cat="Luxury" onclick="setCategory('Luxury', this)"><i class="fas fa-gem"></i> Luxury</a>
+      <a data-cat="Automobile" onclick="setCategory('Automobile', this)"><i class="fas fa-car"></i> Automobile</a>
+      <a data-cat="Beauty" onclick="setCategory('Beauty', this)"><i class="fas fa-spa"></i> Beauty</a>
+      <a data-cat="Kids & Toys" onclick="setCategory('Kids & Toys', this)"><i class="fas fa-puzzle-piece"></i> Kids &amp; Toys</a>
+      <a data-cat="Grocery" onclick="setCategory('Grocery', this)"><i class="fas fa-shopping-basket"></i> Grocery</a>
+      <a data-cat="Office" onclick="setCategory('Office', this)"><i class="fas fa-briefcase"></i> Office</a>
+      <a data-cat="Pets" onclick="setCategory('Pets', this)"><i class="fas fa-paw"></i> Pets</a>
+      <a data-cat="Garden" onclick="setCategory('Garden', this)"><i class="fas fa-seedling"></i> Garden</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<main class="container">
+  <section class="promo-banner" aria-label="Promotion">
+    <div class="promo-copy">
+      <span>JUMIA PICKS</span>
+      <h1>Everyday deals,<br><strong>delivered to your door</strong></h1>
+      <p>Shop trusted products at great prices across Kenya.</p>
+      <button onclick="setCategory('all', document.querySelector('.category-list a'))">Shop now</button>
+    </div>
+  </section>
+  <div class="section-title">
+    <h2><i class="fas fa-fire"></i> <span id="sectionHeading">All Products</span></h2>
+  </div>
+  <div class="product-grid" id="productGrid"></div>
+</main>
+
+<!-- CART DRAWER -->
+<div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+<div class="cart-drawer" id="cartDrawer">
+  <div class="cart-header">
+    <h3><i class="fas fa-shopping-cart"></i> Your Cart</h3>
+    <button class="cart-close" onclick="toggleCart()"><i class="fas fa-times"></i></button>
+  </div>
+  <div class="cart-items" id="cartItems"></div>
+  <div class="cart-footer">
+    <div class="cart-total"><span>Total:</span><span id="cartTotal">KSh 0</span></div>
+    <button class="btn-checkout" onclick="openCheckout()"><i class="fas fa-mobile-alt"></i> Pay with M-Pesa</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutOverlay" onclick="closeCheckout()"></div>
+<div class="checkout-modal" id="checkoutModal">
+  <button class="modal-close" onclick="closeCheckout()"><i class="fas fa-times"></i></button>
+  <div class="checkout-body" id="checkoutBody">
+    <h2><i class="fas fa-mobile-alt" style="color:#f68b1e"></i> M-Pesa Payment</h2>
+    <p class="checkout-sub">Enter your M-Pesa phone number. You'll receive an STK push to authorize payment.</p>
+    <div class="order-summary" id="orderSummary"></div>
+    <label class="field-label">M-Pesa Phone Number</label>
+    <input type="tel" id="phoneInput" placeholder="07XXXXXXXX" class="phone-input">
+    <div class="checkout-total">Total: <strong id="checkoutTotal">KSh 0</strong></div>
+    <button class="btn-pay" id="payBtn" onclick="payWithMpesa()">
+      <i class="fas fa-lock"></i> Pay Now
+    </button>
+    <div class="status-box" id="statusBox"></div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><i class="fas fa-check-circle"></i><span id="toastMsg"></span></div>
+
+<script src="catalog.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
